@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summary and more for YouTube — Feedback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: #111726;
+      --bg-input: #0c1220;
+      --bg-chip: #161f33;
+      --bg-chip-hover: #1c2842;
+      --accent: #ff2a44;
+      --accent-hover: #e11d38;
+      --accent-soft: rgba(255, 42, 68, 0.14);
+      --border: #1e293b;
+      --border-hover: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --error: #f87171;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 420px at 50% -120px, rgba(255, 42, 68, 0.16), transparent 70%),
+        var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff2a44 0%, #dc2626 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(255, 42, 68, 0.28);
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.is-active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fda4af;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 42, 68, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .reasons {
+      display: grid;
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+
+    .reason-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+
+    .reason-item:hover {
+      background: var(--bg-chip-hover);
+      border-color: var(--border-hover);
+    }
+
+    .reason-item.is-selected {
+      background: var(--accent-soft);
+      border-color: rgba(255, 42, 68, 0.65);
+    }
+
+    .reason-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .reason-text {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    textarea,
+    input[type="text"] {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text-main);
+      font: inherit;
+      font-size: 14px;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    textarea:focus,
+    input[type="text"]:focus {
+      border-color: rgba(255, 42, 68, 0.7);
+    }
+
+    textarea::placeholder,
+    input[type="text"]::placeholder {
+      color: #64748b;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .submit-btn {
+      border: none;
+      background: linear-gradient(135deg, #ff2a44 0%, #dc2626 100%);
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 42, 68, 0.25);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      margin-left: auto;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--error);
+      display: none;
+    }
+
+    .status-msg.is-visible {
+      display: block;
+    }
+
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 18px 8px 6px;
+    }
+
+    .success-box.is-visible {
+      display: block;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--success-soft);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: var(--success);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .success-box h2 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .success-box p {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 20px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      .submit-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M8 5.5v13l11-6.5-11-6.5z" fill="#ffffff"/>
+          </svg>
+        </div>
+        <span>Summary and more for YouTube</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <main class="card">
+      <div id="form-view">
+        <div class="badge" id="version-badge">👋 <span data-i18n="badge">Спасибо, что попробовали</span></div>
+        <h1 data-i18n="title">Жаль, что вы удалили расширение</h1>
+        <p class="subtitle" data-i18n="subtitle">
+          Потратьте 10 секунд — выберите причину ниже. Это анонимно и поможет нам сразу починить то, что не понравилось.
+        </p>
+
+        <form id="uninstall-form">
+          <span class="section-label" data-i18n="reasonsLabel">Что именно не подошло? (можно несколько)</span>
+          <div class="reasons" id="reasons-list"></div>
+
+          <div class="field">
+            <label class="section-label" for="comment-input" data-i18n="commentLabel">Комментарий (необязательно)</label>
+            <textarea id="comment-input" rows="3"></textarea>
+          </div>
+
+          <div class="field">
+            <label class="section-label" for="contact-input" data-i18n="contactLabel">Email или Telegram для ответа (необязательно)</label>
+            <input id="contact-input" type="text" autocomplete="email">
+          </div>
+
+          <div class="actions">
+            <span class="hint" data-i18n="anonHint">Можно отправить без текста — просто отметьте пункт.</span>
+            <button type="submit" class="submit-btn" id="submit-btn" data-i18n="submitBtn">Отправить отзыв</button>
+          </div>
+
+          <div class="status-msg" id="error-msg" role="alert"></div>
+        </form>
+      </div>
+
+      <div class="success-box" id="success-view">
+        <div class="success-icon">✓</div>
+        <h2 data-i18n="successTitle">Спасибо за обратную связь!</h2>
+        <p data-i18n="successDesc">Ваш отзыв сохранён. Мы обязательно разберём причину и постараемся сделать расширение лучше.</p>
+      </div>
+    </main>
+
+    <div class="footer" data-i18n="footer">
+      Расширение «Summary and more for YouTube» • Вы можете просто закрыть эту вкладку.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SUPABASE_URL = "https://ckwggoeambvtcntazlqo.supabase.co";
+      const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNrd2dnb2VhbWJ2dGNudGF6bHFvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc0MjYxNzYsImV4cCI6MjEwMzAwMjE3Nn0.TFrbxaHPCs4oKcyuOOahYsPXRlh2eLzh1kTD6Fpdbgg";
+
+      const I18N = {
+        ru: {
+          pageTitle: "Спасибо, что были с нами — Summary and more for YouTube",
+          badge: "Спасибо, что были с нами",
+          title: "Жаль, что вы удалили расширение",
+          subtitle: "Потратьте 10 секунд — подскажите, что пошло не так. Это поможет нам быстро исправить ошибки и стать удобнее.",
+          reasonsLabel: "Почему решили удалить? (можно выбрать несколько)",
+          commentLabel: "Подробности или пожелания (необязательно)",
+          commentPlaceholder: "Например: на каком видео не сработало, чего не хватило или какая ошибка появилась...",
+          contactLabel: "Email или Telegram, если ждёте ответа (необязательно)",
+          contactPlaceholder: "name@example.com или @username",
+          anonHint: "Личные данные и история YouTube не передаются.",
+          submitBtn: "Отправить отзыв",
+          sendingBtn: "Отправка...",
+          emptyError: "Выберите хотя бы одну причину или напишите пару слов.",
+          networkError: "Не удалось отправить отзыв. Проверьте интернет и попробуйте ещё раз.",
+          successTitle: "Спасибо! Отзыв отправлен",
+          successDesc: "Мы получили ваш ответ и учтём его в ближайшем обновлении. Хорошего дня!",
+          footer: "Summary and more for YouTube • Если передумали, эту вкладку можно просто закрыть.",
+          versionLabel: "версия",
+          reasons: [
+            { id: "broken_summary", label: "Не загружает субтитры или не создаёт саммари" },
+            { id: "slow_or_ai_error", label: "Слишком долго генерирует или выдаёт ошибки AI" },
+            { id: "dubbing_or_translate", label: "Проблемы с переводом или озвучкой видео" },
+            { id: "api_key_setup", label: "Сложно настроить API-ключ / нет бесплатной модели" },
+            { id: "ui_ux", label: "Неудобный интерфейс или мешает на странице YouTube" },
+            { id: "temporary", label: "Просто проверял / временно не нужно" },
+            { id: "other", label: "Другая причина (напишу ниже)" }
+          ]
+        },
+        en: {
+          pageTitle: "Thank you for trying Summary and more for YouTube",
+          badge: "Thank you for being with us",
+          title: "Sorry to see you go!",
+          subtitle: "Got 10 seconds? Tell us what went wrong so we can fix bugs and improve the extension.",
+          reasonsLabel: "What made you uninstall? (select all that apply)",
+          commentLabel: "Details or suggestions (optional)",
+          commentPlaceholder: "For example: which video failed, what feature was missing, or what error you saw...",
+          contactLabel: "Email or handle if you'd like a reply (optional)",
+          contactPlaceholder: "name@example.com",
+          anonHint: "No personal data or YouTube watch history is collected.",
+          submitBtn: "Send Feedback",
+          sendingBtn: "Sending...",
+          emptyError: "Please select at least one reason or write a short note.",
+          networkError: "Failed to send feedback. Please check your connection and try again.",
+          successTitle: "Thank you for your feedback!",
+          successDesc: "Your response has been saved. We appreciate your help in making the extension better.",
+          footer: "Summary and more for YouTube • You can safely close this tab anytime.",
+          versionLabel: "v",
+          reasons: [
+            { id: "broken_summary", label: "Captions didn't load or summary failed to generate" },
+            { id: "slow_or_ai_error", label: "Too slow or AI returned errors" },
+            { id: "dubbing_or_translate", label: "Issues with translation or video voiceover dubbing" },
+            { id: "api_key_setup", label: "Hard to set up API key / expected built-in free AI" },
+            { id: "ui_ux", label: "Cluttered UI or got in the way on YouTube" },
+            { id: "temporary", label: "Just testing / don't need it right now" },
+            { id: "other", label: "Other (I'll explain below)" }
+          ]
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = (params.get("lang") || "").toLowerCase();
+      const extVersion = (params.get("v") || "").trim();
+      const browserLang = (navigator.language || "en").toLowerCase();
+      let currentLang = urlLang === "ru" || urlLang === "en"
+        ? urlLang
+        : (browserLang.startsWith("ru") || browserLang.startsWith("uk") || browserLang.startsWith("be") ? "ru" : "en");
+
+      const selectedReasons = new Set();
+      let isSubmitting = false;
+
+      const reasonsListEl = document.getElementById("reasons-list");
+      const commentEl = document.getElementById("comment-input");
+      const contactEl = document.getElementById("contact-input");
+      const submitBtn = document.getElementById("submit-btn");
+      const errorMsgEl = document.getElementById("error-msg");
+      const formViewEl = document.getElementById("form-view");
+      const successViewEl = document.getElementById("success-view");
+      const versionBadgeEl = document.getElementById("version-badge");
+
+      function renderReasons() {
+        const list = I18N[currentLang].reasons;
+        reasonsListEl.innerHTML = "";
+        list.forEach((item) => {
+          const label = document.createElement("label");
+          label.className = "reason-item" + (selectedReasons.has(item.id) ? " is-selected" : "");
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.value = item.id;
+          checkbox.checked = selectedReasons.has(item.id);
+
+          checkbox.addEventListener("change", () => {
+            if (checkbox.checked) selectedReasons.add(item.id);
+            else selectedReasons.delete(item.id);
+            label.classList.toggle("is-selected", checkbox.checked);
+            hideError();
+          });
+
+          const span = document.createElement("span");
+          span.className = "reason-text";
+          span.textContent = item.label;
+
+          label.appendChild(checkbox);
+          label.appendChild(span);
+          reasonsListEl.appendChild(label);
+        });
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang === "ru" ? "ru" : "en";
+        const t = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = t.pageTitle;
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (t[key]) el.textContent = t[key];
+        });
+
+        if (extVersion) {
+          const badgeSpan = versionBadgeEl.querySelector("[data-i18n='badge']");
+          if (badgeSpan) {
+            badgeSpan.textContent = `${t.badge} (${currentLang === "ru" ? t.versionLabel + " " : t.versionLabel}${extVersion})`;
+          }
+        }
+
+        commentEl.placeholder = t.commentPlaceholder;
+        contactEl.placeholder = t.contactPlaceholder;
+        submitBtn.textContent = isSubmitting ? t.sendingBtn : t.submitBtn;
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.getAttribute("data-lang") === currentLang);
+        });
+
+        renderReasons();
+      }
+
+      function showError(msg) {
+        errorMsgEl.textContent = msg;
+        errorMsgEl.classList.add("is-visible");
+      }
+
+      function hideError() {
+        errorMsgEl.textContent = "";
+        errorMsgEl.classList.remove("is-visible");
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          hideError();
+          applyLanguage(btn.getAttribute("data-lang"));
+        });
+      });
+
+      commentEl.addEventListener("input", hideError);
+
+      document.getElementById("uninstall-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+        hideError();
+
+        const t = I18N[currentLang];
+        const comment = commentEl.value.trim();
+        const email = contactEl.value.trim();
+
+        if (selectedReasons.size === 0 && !comment) {
+          showError(t.emptyError);
+          return;
+        }
+
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = t.sendingBtn;
+
+        const reasonLabels = t.reasons
+          .filter((r) => selectedReasons.has(r.id))
+          .map((r) => `[${r.id}] ${r.label}`);
+
+        const messageParts = [];
+        if (reasonLabels.length > 0) {
+          messageParts.push("Reasons:\n- " + reasonLabels.join("\n- "));
+        }
+        if (comment) {
+          messageParts.push("Comment:\n" + comment);
+        }
+
+        const payload = {
+          category: "uninstall",
+          message: messageParts.join("\n\n"),
+          email: email || null,
+          logs: [],
+          metadata: {
+            source: "uninstall_page",
+            lang: currentLang,
+            reasons: Array.from(selectedReasons),
+            extensionVersion: extVersion || null,
+            userAgent: navigator.userAgent,
+            pageUrl: window.location.href
+          },
+          created_at: new Date().toISOString()
+        };
+
+        try {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/feedback_reports`, {
+            method: "POST",
+            headers: {
+              "apikey": SUPABASE_ANON_KEY,
+              "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+              "Content-Type": "application/json",
+              "Prefer": "return=minimal"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+
+          formViewEl.style.display = "none";
+          successViewEl.classList.add("is-visible");
+        } catch (err) {
+          console.warn("Uninstall feedback error:", err);
+          showError(t.networkError);
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = t.submitBtn;
+        }
+      });
+
+      applyLanguage(currentLang);
+    })();
+  </script>
+</body>
+</html>
